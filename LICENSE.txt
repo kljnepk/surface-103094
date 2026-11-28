@@ -1,0 +1,41 @@
+SURFACE-103094 Noncommercial Research Software License, version 1.0
+Copyright (c) 2026 Piotr Wyszyński
+
+1. Covered software and effective date
+
+This grant takes effect when the rights holder expressly issues SURFACE-103094 software version 0.1.0 under these terms. It covers the licensor's original code in these files:
+
+    tests/test_release.py
+    verify_results.py
+    software/h13.py
+    software/rebuild_panels.py
+    software/r103/__init__.py
+    software/r103/uniform.py
+    software/r103/profile_path.py
+    software/r103/corrector.py
+    software/r103/profiles.py
+    software/r103/sampling.py
+
+The six files in software/r103 are pinned copies of the numerical core used in this release. See THIRD_PARTY.md for their source revision, the UCL MIT notice, and the terms for data, documentation and figures. DATA_LICENSES.md identifies the source and terms for each battery CT dataset and the resulting plots.
+
+2. Noncommercial research and teaching
+
+The licensor grants a worldwide, non-exclusive, royalty-free license for an indefinite term to reproduce the covered software temporarily or permanently, install, store, run, study, translate, adapt and modify it, and to distribute copies of the original or modified software and make them available online. These permissions apply to independent noncommercial research, reproducibility studies, peer review and teaching. A salary or an unrestricted research grant does not by itself make a study commercial. The purpose of the work and who benefits from it govern its eligibility.
+
+3. Attribution and redistribution
+
+Keep this license, the copyright notice and applicable third-party notices with distributed copies. Identify modifications and their author. Each recipient obtains these research permissions directly from the licensor. In scholarly publications and public reports materially relying on the covered software, credit Piotr Wyszyński, SURFACE-103094, the version and any available persistent identifier. An equivalent acknowledgment is sufficient when the venue does not support a formal citation.
+
+4. Commercial use
+
+Contact the licensor for a separate agreement before using the covered software to develop or evaluate a commercial product, carry out proprietary work for a client, provide paid analyses or hosted services, or perform production quality control. This requirement applies to uses relying on this license. The same purpose limitation applies to original and modified copies distributed under it.
+
+5. Scope of rights
+
+This grant is limited to rights held by the licensor. Rights lawfully obtained under another license, applicable statutory exceptions, third-party rights and recipients' rights in their own contributions and results are preserved. It grants no rights to third-party scans, trademarks, patents or endorsements. Facts, measurements and independently developed implementations may be used to the extent permitted by applicable law.
+
+6. Breach and warranty
+
+The licensor may terminate a recipient's permissions for a material breach that remains unremedied 30 days after written notice. The software is provided as is, without warranties of fitness for a particular purpose or accuracy, to the extent permitted by applicable law. Mandatory rights and liabilities are preserved.
+
+Licensor contact: https://github.com/kljnepk
