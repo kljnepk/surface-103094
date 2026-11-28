@@ -1,0 +1,29 @@
+# SURFACE-103094 · CT-guided electrode surface completion
+
+Can a surface tracker recover a missing section of a traced battery electrode when the underlying X-ray CT is still available? SURFACE extends the last 13 traced rows, then uses R094 or R103 to move the prediction towards the electrode in the scan. These two algorithms were originally developed for tracing papyrus surfaces.
+
+![A real UCL profile showing the withheld electrode trace, the geometry-only prediction and the CT-corrected prediction](evidence/profile.png)
+
+*One column from the first UCL region, with 30 rows withheld. Shading marks the missing trace. R103 could still use the CT. The lower plot shows radial error against the withheld mask. Source data and masking recipe by Jones et al.*
+
+## What did CT correction add?
+
+We removed 10, 20 or 30 rows from existing traces on two cells. The table counts planned gap points within two radial voxels of a CT-derived reference. A missing prediction counts as a miss.
+
+| Prediction | UCL cell · 48 gaps | 18650 cell · 24 gaps |
+| --- | ---: | ---: |
+| Geometry alone | 4,781 / 6,720 | 2,690 / 3,360 |
+| Geometry + R094 | 6,720 / 6,720 | 3,360 / 3,360 |
+| Geometry + R103 | 6,720 / 6,720 | 3,360 / 3,360 |
+
+On the UCL cell, the Sato-weighted path lay closer to the withheld mask at the 6,300 points it shared with H13 + R103. On the 18650 cell, cubic interpolation and an intensity-weighted path also achieved 3,360/3,360. The test does not establish accuracy on natural gaps.
+
+## Verify version 0.1.0
+
+```sh
+python3 verify_results.py
+```
+
+[Four-page research note](SURFACE-103094_Research_Note_EN.pdf) · [Run the tracker and reproduce the panels](REPRODUCING.md) · [Case data](evidence/cases.csv)
+
+The software license permits noncommercial research with attribution. Commercial use of the covered software requires a separate agreement with Piotr Wyszyński. [License](LICENSE.txt) · [CT data and figure credits](DATA_LICENSES.md) · [Component terms](THIRD_PARTY.md) · [Citation](CITATION.cff) · [Contact](https://github.com/kljnepk)

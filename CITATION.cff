@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "Please cite this version of the software and the source datasets when reporting results."
+title: "SURFACE-103094: CT-guided completion of gaps in battery electrode surfaces"
+type: software
+version: "0.1.0"
+authors:
+  - family-names: "Wyszyński"
+    given-names: "Piotr"
+keywords:
+  - X-ray computed tomography
+  - surface tracking
+  - lithium-ion batteries
+  - reproducibility
+references:
+  - type: software
+    title: "battery_xct_workflows: Open Jupyter Notebooks for Lithium-Ion Battery QA using XCT"
+    authors:
+      - family-names: Jones
+        given-names: Matthew P.
+      - family-names: Reid
+        given-names: Hamish T.
+      - family-names: Young
+        given-names: Robert S.
+      - family-names: Kok
+        given-names: Matt D. R.
+      - family-names: Iacoviello
+        given-names: Francesco
+      - family-names: Robinson
+        given-names: James B.
+      - family-names: Shearing
+        given-names: Paul R.
+      - family-names: Jervis
+        given-names: Rhodri
+    repository-code: "https://github.com/MPJ-Imaging/battery_xct_workflows"
+    commit: "49f42311cbe3b74a2dcf492e5a632e1a395fbc36"
+  - type: data
+    title: "Battery Imaging Library: Laboratory X-ray micro-CT – 18650 Li-ion (reconstructed data)"
+    authors:
+      - family-names: Vamvakeros
+        given-names: A.
+      - family-names: Rankin
+        given-names: K.
+      - family-names: Alvarez Borges
+        given-names: F.
+    version: "v2"
+    doi: "10.5281/zenodo.17167559"
