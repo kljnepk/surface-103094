@@ -1,4 +1,4 @@
-# Reproducing SURFACE-103094 0.1.0
+# Reproducing the original two-cell benchmark
 
 Run the commands from the directory containing this file. The six modules used by the CT correction are included in `software/r103/`. Their upstream revision is `33c21a07e8e9d6eaa58d7b32d5f7d4ad62d292d3`.
 

@@ -3,7 +3,7 @@ Copyright (c) 2026 Piotr Wyszyński
 
 1. Covered software and effective date
 
-This grant takes effect when the rights holder expressly issues SURFACE-103094 software version 0.1.0 under these terms. It covers the licensor's original code in these files:
+This grant takes effect when the rights holder expressly issues SURFACE-103094 software version 0.2.0 under these terms. It covers the licensor's original code in these files:
 
     tests/test_release.py
     verify_results.py

@@ -22,7 +22,9 @@ On the UCL cell, the Sato-weighted path lay closer to the withheld mask at the 6
 
 In a follow-up on synthetic electrodes, checking H13 + R103 against the two neighboring layers reduced false joins from 19 to 8 among 60 terminated traces. The same check reduced returned surfaces from 41 to 33 among 60 visible, continuous traces. With the same check, cubic interpolation returned 34 continuous traces and made 9 false joins. [Experimental results, case tables and runnable comparison](evidence/continuity/README.md)
 
-## Verify the original 0.1.0 benchmark
+Release `v0.1.0` contains the original two-cell benchmark. Release `v0.2.0` adds the S021–S023 continuity experiments and replay.
+
+## Verify the original two-cell benchmark
 
 ```sh
 python3 verify_results.py
