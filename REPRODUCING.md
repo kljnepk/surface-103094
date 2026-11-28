@@ -22,6 +22,8 @@ python3 software/h13.py --demo --method R103
 
 From the repository root, Python applications can also run `from software.h13 import fill_gap`. A call such as `filled, status = fill_gap(ct, visible, 21, 41, method="R103")` returns a new array and the acceptance status. To check the import, input-grid validation and case pairing, run `python3 -m unittest discover -s tests` with NumPy installed.
 
+The command line defaults to `GEOMETRY`, including when a scan is supplied. The Python function defaults to `R103`. For the same CT correction in both interfaces, pass `R103` explicitly.
+
 For your own matching arrays, choose an unused output filename.
 
 ```sh

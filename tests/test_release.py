@@ -41,6 +41,28 @@ class ChartTests(unittest.TestCase):
 
 
 class PairedResultTests(unittest.TestCase):
+    def test_case_counts_are_checked_before_aggregation(self):
+        with (ROOT / 'evidence' / 'cases.csv').open(newline='', encoding='utf-8') as stream:
+            rows = list(csv.DictReader(stream))
+        first = rows[0]
+        for changes in (
+            {'target_proxy_2': '-1', 'missing_2': str(int(first['planned']) + 1)},
+            {'filled': '2'},
+            {'eligible_emitted': '-1'},
+            {'hidden_emitted': str(int(first['planned']) + 1)},
+            {'sum_abs_proxy_error': 'nan'},
+            {'sum_abs_hidden_error': '-1'},
+        ):
+            with self.subTest(changes=changes), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / 'cases.csv'
+                with path.open('w', newline='', encoding='utf-8') as stream:
+                    writer = csv.DictWriter(stream, fieldnames=list(first))
+                    writer.writeheader()
+                    writer.writerow({**first, **changes})
+                    writer.writerows(rows[1:])
+                with self.assertRaises(ValueError):
+                    summarize(path)
+
     def test_case_identity_is_checked_even_when_scores_match(self):
         with (ROOT / 'evidence' / 'cases.csv').open(newline='', encoding='utf-8') as stream:
             rows = list(csv.DictReader(stream))
