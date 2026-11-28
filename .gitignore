@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+/.venv/
+.DS_Store
+
+# Local scan inputs and reconstruction outputs
+/data/
+/battery_xct_workflows/
+/local-results/
+/*.raw
+/cell.npy
+/chart.npy
+/filled.npy

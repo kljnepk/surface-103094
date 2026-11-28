@@ -30,4 +30,4 @@ python3 verify_results.py
 
 [Four-page research note](SURFACE-103094_Research_Note_EN.pdf) · [Run the tracker and reproduce the panels](REPRODUCING.md) · [Case data](evidence/cases.csv)
 
-The software license permits noncommercial research with attribution. Commercial use of the covered software requires a separate agreement with Piotr Wyszyński. [License](LICENSE.txt) · [CT data and figure credits](DATA_LICENSES.md) · [Component terms](THIRD_PARTY.md) · [Citation](CITATION.cff) · [Contact](https://github.com/kljnepk)
+The software license permits noncommercial research with attribution. Commercial use of the covered software requires a separate agreement with Piotr Wyszyński. [License](LICENSE.txt) · [CT data and figure credits](DATA_LICENSES.md) · [Component terms](THIRD_PARTY.md) · [Citation](CITATION.cff) · [Contact](https://github.com/kljnepk/surface-103094/issues/new)
