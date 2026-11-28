@@ -36,8 +36,17 @@ def summarize(path):
         planned=int(r['planned'])
         if planned!=7*int(r['gap_rows']):
             raise ValueError('Incorrect planned stations.')
-        if any(sum(int(r[f'{c}_{t}']) for c in CATEGORIES)!=planned for t in (1,2,3)):
-            raise ValueError('Threshold classes do not cover planned stations.')
+        if r['filled'] not in ('0', '1'):
+            raise ValueError(f'Invalid completion flag for {case}.')
+        for count, error in (('eligible_emitted', 'sum_abs_proxy_error'),
+                             ('hidden_emitted', 'sum_abs_hidden_error')):
+            total_error = float(r[error])
+            if not 0 <= int(r[count]) <= planned or not math.isfinite(total_error) or total_error < 0:
+                raise ValueError(f'Invalid {count} or {error} for {case}.')
+        for tolerance in (1, 2, 3):
+            counts = [int(r[f'{category}_{tolerance}']) for category in CATEGORIES]
+            if min(counts) < 0 or sum(counts) != planned:
+                raise ValueError(f'Invalid threshold counts for {case} at {tolerance} voxels.')
         for length in ('ALL',r['gap_rows']):
             groups[r['panel'],r['arm'],length,r['method']].append(r)
     result=[]

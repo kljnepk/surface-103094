@@ -135,7 +135,8 @@ def fill_gap(ct, visible, start, stop, method='R103', *, core_package=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--method', choices=['GEOMETRY', 'R094', 'R103'], default='GEOMETRY')
+    parser.add_argument('--method', choices=['GEOMETRY', 'R094', 'R103'], default='GEOMETRY',
+                        help='Default: GEOMETRY. Select R094 or R103 to use the CT scan.')
     parser.add_argument('--core-dir', type=Path, help='Checkout directory containing the upstream r103 package')
     parser.add_argument('--ct', type=Path)
     parser.add_argument('--visible', type=Path)
