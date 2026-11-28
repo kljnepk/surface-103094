@@ -2,10 +2,10 @@
 
 | Material | Terms and provenance |
 | --- | --- |
-| H13 adapter, reconstruction, score verification and regression tests | The [research software license](LICENSE.txt) covers Piotr Wyszyński's original expression in the four named project files. Commercial use relying on that grant requires a separate agreement. The UCL notice applies to its contributions to the masking recipe. |
+| H13 adapter, reconstruction and synthetic replay, score verification and regression tests | The [research software license](LICENSE.txt) covers Piotr Wyszyński's original expression in the five named project files. Commercial use relying on that grant requires a separate agreement. The UCL notice applies to its contributions to the masking recipe. |
 | Six original R094/R103 modules included under `software/r103/` | The same research license covers the six files named in its section 1. Each file is byte-identical to its namesake at [upstream commit 33c21a07](https://github.com/kljnepk/vc3d-surface-correction/tree/33c21a07e8e9d6eaa58d7b32d5f7d4ad62d292d3/r103). Use of a copy under a separate license is governed by that grant. |
-| Manuscript, original figures, README and reproduction guide | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for the author's original expression. Credit Piotr Wyszyński and the version. Underlying third-party material retains its own terms. |
-| Case and summary CSVs | Factual measurements. Any rights the author holds in their selection or arrangement are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite the study and underlying datasets. |
+| Manuscript, original figures, README, reproduction guide and continuity study notes | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for the author's original expression. Credit Piotr Wyszyński and the version. Underlying third-party material retains its own terms. |
+| Case, decision and summary CSVs | Factual measurements. Any rights the author holds in their selection or arrangement are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite the study and underlying datasets. |
 | Panel specification | Replication coordinates, preprocessing parameters, expected hashes and reference guides. The author offers any rights in the arrangement under CC BY 4.0. Retain the Battery Imaging Library attribution for source-derived guides. |
 
 ## Source data and dependencies

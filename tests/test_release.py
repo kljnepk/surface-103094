@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 
 from software.h13 import fill_gap
-from verify_results import ROOT, summarize
+from verify_results import ROOT, summarize, summarize_continuity
 
 
 class ChartTests(unittest.TestCase):
@@ -56,6 +56,23 @@ class PairedResultTests(unittest.TestCase):
                     writer.writerows(rows[1:])
                 with self.assertRaisesRegex(ValueError, 'panel specification'):
                     summarize(path)
+
+
+    def test_blind_twins_must_have_identical_observations(self):
+        source = ROOT / 'evidence' / 'continuity'
+        with (source / 'scenarios.csv').open(newline='', encoding='utf-8') as stream:
+            cases = list(csv.DictReader(stream))
+        twin = next(r for r in cases if r['condition'] == 'BLIND_END')
+        twin['ct_sha256'] = '0' * 64
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            with (target / 'scenarios.csv').open('w', newline='', encoding='utf-8') as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(cases[0]))
+                writer.writeheader()
+                writer.writerows(cases)
+            (target / 'decisions.csv').write_bytes((source / 'decisions.csv').read_bytes())
+            with self.assertRaisesRegex(ValueError, 'Blind pair mismatch'):
+                summarize_continuity(target)
 
 
 if __name__ == '__main__':

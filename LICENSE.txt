@@ -9,6 +9,7 @@ This grant takes effect when the rights holder expressly issues SURFACE-103094 s
     verify_results.py
     software/h13.py
     software/rebuild_panels.py
+    software/replay_continuity.py
     software/r103/__init__.py
     software/r103/uniform.py
     software/r103/profile_path.py

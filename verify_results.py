@@ -1,4 +1,4 @@
-"""Rebuild all published cells from the paired case table using the Python standard library."""
+"""Recompute the original benchmark or the continuity study using the Python standard library."""
 import argparse
 from collections import Counter, defaultdict
 import csv
@@ -64,19 +64,122 @@ def serialize(rows):
     return out.getvalue()
 
 
+CONTINUITY_PANELS = {'S021': 72, 'S022': 162, 'S023': 132, 'UCL': 48, 'BIL': 24}
+CONTINUITY_METHODS = ('LINEAR', 'PCHIP', 'CUBIC', 'MCP_INTENSITY', 'MCP_SATO', 'H13_R094',
+                      'H13_R103', 'H13_R103_REVERSE', 'BI_BLEND_R103', 'BI_AGREE_R103')
+POLICIES = ('raw', 'geometry', 'evidence', 'relaxed', 'coherent', 'cubic_veto',
+            'witness_strict', 'witness_veto')
+OUTCOMES = ('visible_returned', 'visible_cases', 'visible_hits2', 'visible_points',
+            'false_joins', 'terminated_cases', 'blind_returned', 'blind_cases')
+
+
+def summarize_continuity(directory):
+    with (directory / 'scenarios.csv').open(newline='', encoding='utf-8') as stream:
+        scenarios = list(csv.DictReader(stream))
+    cases = {r['case_id']: r for r in scenarios}
+    if len(cases) != len(scenarios) or Counter(r['panel'] for r in scenarios) != CONTINUITY_PANELS:
+        raise ValueError('Unexpected continuity case identifiers or panel size.')
+
+    blind_pairs = defaultdict(dict)
+    for case in scenarios:
+        label = case['label']
+        if (label not in ('terminated', 'continuous_blind', 'continuous_visible')
+                or int(case['gap_rows']) not in (10, 20, 30)):
+            raise ValueError(f"Unknown label or gap length in {case['case_id']}.")
+        planned = 0 if label == 'terminated' else 7 * int(case['gap_rows'])
+        if not 0 <= int(case['eligible_points']) <= planned:
+            raise ValueError(f"Invalid eligible point count in {case['case_id']}.")
+        if case['condition'] in ('BLIND_GAP', 'BLIND_END'):
+            blind_pairs[case['panel'], case['source']][case['condition']] = case
+    if len(blind_pairs) != 42:
+        raise ValueError('The synthetic panels require 42 paired blind observations.')
+
+    totals = defaultdict(Counter)
+    decisions = {}
+    with (directory / 'decisions.csv').open(newline='', encoding='utf-8') as stream:
+        for row in csv.DictReader(stream):
+            case_id, method = row['case_id'], row['method']
+            key = case_id, method
+            if key in decisions or case_id not in cases or method not in CONTINUITY_METHODS:
+                raise ValueError(f'Duplicate or unregistered continuity decision for {key}.')
+            if any(row[p] not in ('0', '1') for p in POLICIES):
+                raise ValueError(f'Invalid return flag for {key}.')
+            flags = {p: int(row[p]) for p in POLICIES}
+            status = row['witness_status']
+            if (status not in ('CONSISTENT', 'INCONSISTENT', 'UNKNOWN', 'NO_CANDIDATE')
+                    or flags['raw'] != (status != 'NO_CANDIDATE')
+                    or flags['geometry'] > flags['raw']
+                    or any(flags[p] > flags['geometry'] for p in ('evidence', 'relaxed', 'coherent'))
+                    or flags['cubic_veto'] > flags['relaxed']
+                    or flags['witness_strict'] != (flags['relaxed'] and status == 'CONSISTENT')
+                    or flags['witness_veto'] != (flags['relaxed'] and status != 'INCONSISTENT')):
+                raise ValueError(f'Inconsistent selection policy for {key}.')
+            case = cases[case_id]
+            hits = int(row['raw_hits2'])
+            if not 0 <= hits <= flags['raw'] * int(case['eligible_points']):
+                raise ValueError(f'Invalid two-voxel hit count for {key}.')
+            decisions[key] = (flags, status)
+            for policy, returned in flags.items():
+                total = totals[case['panel'], method, policy]
+                if case['label'] == 'terminated':
+                    total['terminated_cases'] += 1
+                    total['false_joins'] += returned
+                elif case['label'] == 'continuous_blind':
+                    total['blind_cases'] += 1
+                    total['blind_returned'] += returned
+                else:
+                    total['visible_cases'] += 1
+                    total['visible_returned'] += returned
+                    total['visible_points'] += 7 * int(case['gap_rows'])
+                    total['visible_hits2'] += hits * returned
+
+    if len(decisions) != len(cases) * len(CONTINUITY_METHODS):
+        raise ValueError('Missing case and method combinations.')
+    for pair in blind_pairs.values():
+        if set(pair) != {'BLIND_GAP', 'BLIND_END'}:
+            raise ValueError('Incomplete blind pair.')
+        gap, end = pair['BLIND_GAP'], pair['BLIND_END']
+        if (gap['label'] != 'continuous_blind' or end['label'] != 'terminated'
+                or any(gap[k] != end[k] for k in ('gap_rows', 'ct_sha256', 'visible_sha256'))
+                or any(decisions[gap['case_id'], m] != decisions[end['case_id'], m]
+                       for m in CONTINUITY_METHODS)):
+            raise ValueError(f"Blind pair mismatch for {gap['panel']} seed {gap['source']}.")
+
+    rows = []
+    for panel, method, policy in itertools.product(CONTINUITY_PANELS, CONTINUITY_METHODS, POLICIES):
+        counts = totals[panel, method, policy]
+        rows.append(dict(panel=panel, method=method, policy=policy,
+                         **{name: counts[name] for name in OUTCOMES}))
+    return rows
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--write',type=Path,help='Write another copy of the resulting CSV to a new file')
+    p.add_argument('--continuity', action='store_true', help='Verify the follow-up continuity experiments')
     args=p.parse_args()
-    rows=summarize(ROOT/'evidence/cases.csv')
+    directory = ROOT / 'evidence'
+    if args.continuity:
+        directory = directory / 'continuity'
+        rows = summarize_continuity(directory)
+    else:
+        rows = summarize(directory / 'cases.csv')
     body=serialize(rows)
-    expected=(ROOT/'evidence/summary.csv').read_bytes()
+    expected=(directory / 'summary.csv').read_bytes()
     if body.encode()!=expected:
         raise SystemExit('The per-case recalculation differs from the expected summary.')
     if args.write:
         with args.write.open('x',newline='',encoding='utf-8') as f:
             f.write(body)
     print('Verified all',len(rows),'summary rows.')
+    if args.continuity:
+        print('S023 synthetic panel       policy          visible returned   false joins')
+        for r in rows:
+            if (r['panel'] == 'S023' and r['method'] in ('CUBIC', 'H13_R103')
+                    and r['policy'] in ('relaxed', 'cubic_veto', 'witness_veto', 'witness_strict')):
+                print(f"{r['method']:26} {r['policy']:15} {r['visible_returned']:3}/{r['visible_cases']:<10}"
+                      f" {r['false_joins']:3}/{r['terminated_cases']}")
+        return
     print('panel method             target_at_2 / planned   filled_cases      proxy_MAE')
     for r in rows:
         if r['arm']=='ACCEPTED' and r['gap_rows']=='ALL':
