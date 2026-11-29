@@ -1,39 +1,39 @@
-SURFACE-103094 Noncommercial Research Software License, version 1.0
+SPDX-License-Identifier: LicenseRef-SURFACE-103094-NCRSL-1.1
+
+SURFACE-103094 Noncommercial Research Software License, version 1.1
 Copyright (c) 2026 Piotr Wyszyński
 
 1. Covered software and effective date
 
-This grant takes effect when the rights holder expressly issues SURFACE-103094 software version 0.2.0 under these terms. It covers the licensor's original code in these files:
+This version applies to original software components of SURFACE-103094 that the licensor has the necessary rights to license and makes available in the official project repository or in a source distribution accompanied by this license. Covered software includes source code, modules, scripts, tests, tools, adapters, extensions and modifications authored by the licensor and distributed under these terms. It covers the software components already present when this version is first published and future original software additions that the licensor distributes under this license. A new list of filenames or a new license document is not required for each such addition.
 
-    tests/test_release.py
-    verify_results.py
-    software/h13.py
-    software/rebuild_panels.py
-    software/replay_continuity.py
-    software/r103/__init__.py
-    software/r103/uniform.py
-    software/r103/profile_path.py
-    software/r103/corrector.py
-    software/r103/profiles.py
-    software/r103/sampling.py
+A component is excluded if it is expressly identified as third-party material or as being subject to separate license terms. This license applies only to rights held or controlled by the licensor.
 
-The six files in software/r103 are pinned copies of the numerical core used in this release. See THIRD_PARTY.md for their source revision, the UCL MIT notice, and the terms for data, documentation and figures. DATA_LICENSES.md identifies the source and terms for each battery CT dataset and the resulting plots.
+This software license does not apply to datasets, CT scans, source images, annotations, figures, research notes, documentation, reports, measured data, dependencies or other materials that are subject to separate terms. Their provenance and applicable terms are described in THIRD_PARTY.md and DATA_LICENSES.md. A component expressly accompanied by another license remains subject to that license.
+
+This version applies to distributions accompanied by this version of the license. Previously issued releases, including versions 0.1.0 and 0.2.0, remain subject to the license text that accompanied each release. This version does not withdraw, narrow or retroactively alter rights already granted. The licensor may issue a later release under different terms by expressly identifying those terms.
 
 2. Noncommercial research and teaching
 
-The licensor grants a worldwide, non-exclusive, royalty-free license for an indefinite term to reproduce the covered software temporarily or permanently, install, store, run, study, translate, adapt and modify it, and to distribute copies of the original or modified software and make them available online. These permissions apply to independent noncommercial research, reproducibility studies, peer review and teaching. A salary or an unrestricted research grant does not by itself make a study commercial. The purpose of the work and who benefits from it govern its eligibility.
+The licensor grants a worldwide, non-exclusive, royalty-free license for an indefinite term to reproduce the covered software temporarily or permanently, install, store, run, study, test, translate, adapt, modify and distribute copies of the original or modified covered software, solely for noncommercial purposes such as independent research, reproducibility studies, peer review and teaching.
+
+A salary, stipend, unrestricted research grant or other funding does not by itself make an activity commercial. The purpose of the use and who benefits from it are relevant in determining whether the use is noncommercial.
 
 3. Attribution and redistribution
 
-Keep this license, the copyright notice and applicable third-party notices with distributed copies. Identify modifications and their author. Each recipient obtains these research permissions directly from the licensor. In scholarly publications and public reports materially relying on the covered software, credit Piotr Wyszyński, SURFACE-103094, the version and any available persistent identifier. An equivalent acknowledgment is sufficient when the venue does not support a formal citation.
+Keep this license, the copyright notice and applicable third-party notices with distributed copies. Identify modifications and their author. Each recipient obtains the permissions granted by this license directly from the licensor. In scholarly publications and public reports materially relying on the covered software, credit Piotr Wyszyński, SURFACE-103094, the relevant software version and any available persistent identifier. An equivalent acknowledgment is sufficient when the venue does not support a formal citation.
 
 4. Commercial use
 
-Contact the licensor for a separate agreement before using the covered software to develop or evaluate a commercial product, carry out proprietary work for a client, provide paid analyses or hosted services, or perform production quality control. This requirement applies to uses relying on this license. The same purpose limitation applies to original and modified copies distributed under it.
+This license does not authorize use of the covered software for a commercial purpose. Obtain a separate written agreement from the licensor before such use. This includes, without limitation, use in a business's internal commercial operations or production systems; development, evaluation or deployment of a product or service intended for commercial use or sale; proprietary work for a client; paid analyses; hosted or managed services; production quality control; and selling, commercially licensing or distributing the covered software as part of a commercial offering.
 
-5. Scope of rights
+The status of an organization alone does not determine whether a particular activity is commercial. The purpose of the activity and who benefits from it are relevant. The same purpose limitation applies to original and modified copies distributed under this license, to the extent that their use or distribution relies on rights granted here.
 
-This grant is limited to rights held by the licensor. Rights lawfully obtained under another license, applicable statutory exceptions, third-party rights and recipients' rights in their own contributions and results are preserved. It grants no rights to third-party scans, trademarks, patents or endorsements. Facts, measurements and independently developed implementations may be used to the extent permitted by applicable law.
+5. Scope of rights and patents
+
+This license is limited to rights held or controlled by the licensor. No patent license, express or implied, is granted under these terms. Permission to use the software under copyright does not itself authorize acts that fall within patent claims held by the licensor or a third party. Any patent permission must arise under a separate written grant or applicable law.
+
+This license grants no rights to third-party scans, trademarks or endorsements. Rights lawfully obtained under another license, applicable statutory exceptions, third-party rights and recipients' rights in their own contributions and results are preserved.
 
 6. Breach and warranty
 
