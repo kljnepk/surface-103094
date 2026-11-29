@@ -4,6 +4,7 @@ title: "SURFACE-103094: CT-guided completion of gaps in battery electrode surfac
 type: software
 version: "0.2.0"
 repository-code: "https://github.com/kljnepk/surface-103094"
+license-url: "https://github.com/kljnepk/surface-103094/blob/v0.2.0/LICENSE.txt"
 authors:
   - family-names: "Wyszyński"
     given-names: "Piotr"
