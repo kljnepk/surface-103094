@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "Please cite this version of the software and the source datasets when reporting results."
 title: "SURFACE-103094: CT-guided completion of gaps in battery electrode surfaces"
 type: software
-version: "0.2.0"
+version: "0.2.1"
 repository-code: "https://github.com/kljnepk/surface-103094"
-license-url: "https://github.com/kljnepk/surface-103094/blob/v0.2.0/LICENSE.txt"
+license-url: "https://github.com/kljnepk/surface-103094/blob/011ecaaefaec351011e9abdfbbde81abb810c63f/LICENSE.txt"
 authors:
   - family-names: "Wyszyński"
     given-names: "Piotr"
