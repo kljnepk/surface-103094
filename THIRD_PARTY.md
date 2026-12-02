@@ -10,7 +10,7 @@
 
 ## Source data and dependencies
 
-The first cell uses the 100 TIFFs supplied with the UCL workflow. The second uses Battery Imaging Library record 17167559 under CC BY 4.0. The dataset notices identify the source, required credits and transformations for each figure. [CT sources and figure credits](DATA_LICENSES.md) · [UCL MIT notice](third_party/UCL-MIT.txt) · [CC BY 4.0 text](third_party/CC-BY-4.0.txt) · [CC BY-NC 4.0 text for the author's documentation](third_party/CC-BY-NC-4.0.txt)
+The first cell uses the 100 TIFFs supplied with the UCL workflow. The 18650 and 21700 cells use Battery Imaging Library records 17167559 and 17167572 under CC BY 4.0. The dataset notices identify the sources, credits and transformations. [CT sources and figure credits](DATA_LICENSES.md) · [UCL MIT notice](third_party/UCL-MIT.txt) · [CC BY 4.0 text](third_party/CC-BY-4.0.txt) · [CC BY-NC 4.0 text for the author's documentation](third_party/CC-BY-NC-4.0.txt)
 
 **Dependencies.** NumPy is used by the adapter. The UCL source reconstruction also uses SciPy and Pillow. The historical graph baselines used scikit-image. These packages are installed separately.
 

@@ -1,6 +1,6 @@
 # CT data, figures and attribution
 
-SURFACE-103094 0.1.0 was evaluated on two public battery CT datasets. The downloadable repository contains derived coordinates, counts, digests and two plots. Obtain the source pixels from the providers below.
+The original SURFACE-103094 benchmark used two public battery CT datasets. The wide-gap benchmark adds a third dataset. The repository contains derived coordinates, counts, digests and plots. Obtain the source pixels from the providers below.
 
 ## UCL cell · 100 reduced example TIFFs
 
@@ -18,6 +18,12 @@ SURFACE-103094 0.1.0 was evaluated on two public battery CT datasets. The downlo
 
 **Processing.** SURFACE selects byte planes 1270–1397, extracts and reorients four crops, maps intensities to an eight-bit scale, and computes profile guides and scores in local voxel coordinates. The record specifies the complete file name and MD5 digest. The audit used hashes of the selected inputs and did not verify the full-volume MD5.
 
+## Battery Imaging Library · reconstructed 21700 Li-ion volume
+
+The 21700_02 benchmark uses version 2 of the reconstructed 21700 volume by A. Vamvakeros, K. Rankin and F. Alvarez Borges. The scan was acquired at the MuVIS X-ray Imaging Centre, University of Southampton, on a Diondo D5 instrument. The dataset uses CC BY 4.0. The deposit asks users to cite the library and R. Docherty et al.'s methods paper and to discuss commercial use with the authors. [Dataset record](https://doi.org/10.5281/zenodo.17167572) · [License](https://creativecommons.org/licenses/by/4.0/) · [Battery Imaging Library](https://www.batteryimaginglibrary.com/) · [Methods paper](https://doi.org/10.1039/D6DD00321D)
+
+The benchmark reads three windows of the reconstructed volume as little-endian float32, extracts and reorients local crops, quantizes intensities to uint8 and derives reference traces from profiles in the same scan. The result tables record the measured differences from those traces. Obtain the scan from the deposit. [Window indices and measurement protocol](evidence/wide_gaps/README.md)
+
 ## What appears in this release
 
 | Asset | What it contains | Credit |
@@ -26,5 +32,6 @@ SURFACE-103094 0.1.0 was evaluated on two public battery CT datasets. The downlo
 | `evidence/completion.png` and Figure 1 of the research note | A bar chart of station counts on the two cells | Jones et al. and the Battery Imaging Library dataset creators for the input data. Piotr Wyszyński for the benchmark and graphic. |
 | `evidence/panel_specification.json` | Acquisition identifiers, crop definitions, numerical guides and expected digests | Source-specific credits above. BIL-derived guide material retains CC BY 4.0. |
 | `evidence/cases.csv` and `evidence/summary.csv` | Measured outcomes and their aggregates | Cite this release and the two source datasets when reporting these measurements. |
+| `evidence/wide_gaps/*.csv` | Case, summary and paired measurements on 21700_02 | Vamvakeros, Rankin and Alvarez Borges for the cited 21700 volume. Piotr Wyszyński for the benchmark and tables. |
 
-The research note and original drawing and writing are offered under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). This applies to the author's original expression. The original arrangement of the result tables and panel specification is offered under CC BY 4.0 to the extent protected. Both source providers retain their own rights. [Component licenses](THIRD_PARTY.md)
+The research note and original drawing and writing are offered under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). This applies to the author's original expression. The original arrangement of the result tables and panel specification is offered under CC BY 4.0 to the extent protected. The source providers retain their own rights. [Component licenses](THIRD_PARTY.md)

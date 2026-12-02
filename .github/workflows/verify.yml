@@ -25,6 +25,7 @@ jobs:
         run: |
           python -B verify_results.py
           python -B verify_results.py --continuity
+          python -B -m software.verify_wide_gaps
       - name: Test the public tracker and case pairing
         run: python -B -m unittest discover -s tests -v
       - name: Replay 132 synthetic continuity cases from their seeds

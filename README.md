@@ -24,6 +24,10 @@ In a follow-up on synthetic electrodes, checking H13 + R103 against the two neig
 
 [original two-cell benchmark (0.1.0)](https://github.com/kljnepk/surface-103094/tree/432a71aa12858f940cd8fa7686e4fbc7c7f96288) · [continuity experiments and replay (0.2.0)](https://github.com/kljnepk/surface-103094/tree/38ea6ceecc26bdca5810f1aadeaf868f27d1d206)
 
+## Wider gaps on a third cell
+
+The wide-gap benchmark covers 72 masked charts from three axial windows of one 21700 cell. It compares 13 methods at widths of up to 33 sampled columns and gaps of up to 40 rows. On the two outer windows at the largest size, both H13 + R103 and the bidirectional R103 blend returned all 8 charts and located 9,858 of 9,920 planned points within two radial voxels of the CT-derived reference. On their shared 9,858 scored points, the blend reduced mean absolute radial error from 0.2304 to 0.1638 local voxels. [Case tables, classical controls and verification](evidence/wide_gaps/README.md)
+
 ## Verify the original two-cell benchmark
 
 ```sh
