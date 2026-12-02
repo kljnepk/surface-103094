@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this version of the software and the source datasets when reporting results."
 title: "SURFACE-103094: CT-guided completion of gaps in battery electrode surfaces"
 type: software
-version: "0.2.1"
+version: "0.3.0"
 repository-code: "https://github.com/kljnepk/surface-103094"
 license-url: "https://github.com/kljnepk/surface-103094/blob/011ecaaefaec351011e9abdfbbde81abb810c63f/LICENSE.txt"
 authors:
@@ -47,3 +47,14 @@ references:
         given-names: F.
     version: "v2"
     doi: "10.5281/zenodo.17167559"
+  - type: data
+    title: "Battery Imaging Library: Laboratory X-ray micro-CT – 21700 Li-ion (reconstructed data)"
+    authors:
+      - family-names: Vamvakeros
+        given-names: A.
+      - family-names: Rankin
+        given-names: K.
+      - family-names: Alvarez Borges
+        given-names: F.
+    version: "v2"
+    doi: "10.5281/zenodo.17167572"
