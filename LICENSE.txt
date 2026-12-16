@@ -1,6 +1,6 @@
-SPDX-License-Identifier: LicenseRef-SURFACE-103094-NCRSL-1.1
+SPDX-License-Identifier: LicenseRef-SURFACE-103094-NCRSL-1.2
 
-SURFACE-103094 Noncommercial Research Software License, version 1.1
+SURFACE-103094 Noncommercial Research Software License, version 1.2
 Copyright (c) 2026 Piotr Wyszyński
 
 1. Covered software and effective date
@@ -11,7 +11,7 @@ A component is excluded if it is expressly identified as third-party material or
 
 This software license does not apply to datasets, CT scans, source images, annotations, figures, research notes, documentation, reports, measured data, dependencies or other materials that are subject to separate terms. Their provenance and applicable terms are described in THIRD_PARTY.md and DATA_LICENSES.md. A component expressly accompanied by another license remains subject to that license.
 
-This version applies to distributions accompanied by this version of the license. Previously issued releases, including versions 0.1.0 and 0.2.0, remain subject to the license text that accompanied each release. This version does not withdraw, narrow or retroactively alter rights already granted. The licensor may issue a later release under different terms by expressly identifying those terms.
+This version applies to distributions accompanied by this version of the license. Previously issued releases remain subject to the license text that accompanied each release. This version does not withdraw, narrow or retroactively alter rights already granted. The licensor may issue a later release under different terms by expressly identifying those terms.
 
 2. Noncommercial research and teaching
 
@@ -25,13 +25,15 @@ Keep this license, the copyright notice and applicable third-party notices with 
 
 4. Commercial use
 
-This license does not authorize use of the covered software for a commercial purpose. Obtain a separate written agreement from the licensor before such use. This includes, without limitation, use in a business's internal commercial operations or production systems; development, evaluation or deployment of a product or service intended for commercial use or sale; proprietary work for a client; paid analyses; hosted or managed services; production quality control; and selling, commercially licensing or distributing the covered software as part of a commercial offering.
+This license grants no permission for commercial use. Before any commercial use that requires the licensor's permission, you and the licensor must negotiate and sign a separate written agreement. It must specify the permitted uses and require payment of a fee or royalty agreed by both parties. No standard price or automatic right to buy a license is offered. An inquiry, negotiation or unilateral payment gives no permission. This requirement applies whether or not a patent exists.
+
+Examples include running the software in business operations or production systems, developing, evaluating or deploying a commercial product or service, doing proprietary work for a client, providing paid analysis, hosting or managed services for commercial purposes, performing production quality control, and selling, licensing or distributing the software as part of a commercial offering.
 
 The status of an organization alone does not determine whether a particular activity is commercial. The purpose of the activity and who benefits from it are relevant. The same purpose limitation applies to original and modified copies distributed under this license, to the extent that their use or distribution relies on rights granted here.
 
 5. Scope of rights and patents
 
-This license is limited to rights held or controlled by the licensor. No patent license, express or implied, is granted under these terms. Permission to use the software under copyright does not itself authorize acts that fall within patent claims held by the licensor or a third party. Any patent permission must arise under a separate written grant or applicable law.
+This license is limited to rights held or controlled by the licensor. No patent license, express or implied, is granted under these terms. The licensor reserves all rights in existing and future patents and patent applications. Permission under copyright does not itself authorize acts covered by a patent. Any patent permission from the licensor must be expressly set out in a separate written grant signed by the licensor. A commercial software agreement grants no patent rights unless it expressly identifies and grants them. This reservation does not affect rights already obtained or available under applicable law.
 
 This license grants no rights to third-party scans, trademarks or endorsements. Rights lawfully obtained under another license, applicable statutory exceptions, third-party rights and recipients' rights in their own contributions and results are preserved.
 
