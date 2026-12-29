@@ -28,6 +28,8 @@ In a follow-up on synthetic electrodes, checking H13 + R103 against the two neig
 
 The wide-gap benchmark covers 72 masked charts from three axial windows of one 21700 cell. It compares 13 methods at widths of up to 33 sampled columns and gaps of up to 40 rows. On the two outer windows at the largest size, both H13 + R103 and the bidirectional R103 blend returned all 8 charts and located 9,858 of 9,920 planned points within two radial voxels of the CT-derived reference. On their shared 9,858 scored points, the blend reduced mean absolute radial error from 0.2304 to 0.1638 local voxels. [Case tables, classical controls and verification](evidence/wide_gaps/README.md)
 
+Run `python3 -B -m software.verify_wide_gaps` to check the published measurements and their aggregation. The [public tracker](software/h13.py) accepts nine columns and gaps of 10, 20 or 30 rows. It cannot regenerate the 33-column, 40-row predictions from the raw scan.
+
 ## Verify the original two-cell benchmark
 
 ```sh
@@ -36,4 +38,15 @@ python3 verify_results.py
 
 [Four-page research note](SURFACE-103094_Research_Note_EN.pdf) · [Run the tracker and reproduce the panels](REPRODUCING.md) · [Case data](evidence/cases.csv)
 
-The software license permits noncommercial use free of charge with attribution. Commercial use of the covered software requires a separate paid agreement negotiated and signed with Piotr Wyszyński in advance. The software license grants no patent rights. Earlier distributions retain their original terms. [License](LICENSE.txt) · [CT data and figure credits](DATA_LICENSES.md) · [Component terms](THIRD_PARTY.md) · [Citation](CITATION.cff) · [Contact](https://github.com/kljnepk/surface-103094/issues/new)
+## Software and data terms
+
+**This checkout.** [License 1.2](LICENSE.txt) permits noncommercial use of the covered software free of charge with attribution. Commercial use requires a separate paid agreement negotiated and signed with Piotr Wyszyński in advance. The software license grants no patent rights.
+
+| Archived release | Software license supplied |
+| --- | --- |
+| [v0.3.0](https://github.com/kljnepk/surface-103094/blob/v0.3.0/LICENSE.txt) and [v0.2.1](https://github.com/kljnepk/surface-103094/blob/v0.2.1/LICENSE.txt) | SURFACE-103094 version 1.1 |
+| [v0.2.0](https://github.com/kljnepk/surface-103094/blob/v0.2.0/LICENSE.txt) and [v0.1.0](https://github.com/kljnepk/surface-103094/blob/v0.1.0/LICENSE.txt) | SURFACE-103094 version 1.0 |
+
+Earlier distributions retain their original terms. [CT data and figure credits](DATA_LICENSES.md) · [Component terms](THIRD_PARTY.md) · [Citation](CITATION.cff)
+
+For research and licensing inquiries, email [kolejnaepoka@proton.me](mailto:kolejnaepoka@proton.me). Please describe the tracing problem without attaching scans or confidential information.
