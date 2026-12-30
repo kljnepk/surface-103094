@@ -1,6 +1,8 @@
 # SURFACE-103094 · CT-guided electrode surface completion
 
-Can a surface tracker recover a missing section of a traced battery electrode when the underlying X-ray CT is still available? SURFACE extends the last 13 traced rows, then uses R094 or R103 to move the prediction towards the electrode in the scan. These two algorithms were originally developed for tracing papyrus surfaces.
+The scan is intact. Part of the line marking a battery electrode is missing. Can the software pick up the same electrode on the other side of the gap?
+
+R094 and R103 began with a similar problem in rolled papyrus, where a trace can jump from one layer to the next. Here, SURFACE extends the last 13 traced rows of an electrode. R094 or R103 then uses the X-ray CT image to adjust that prediction.
 
 ![A real UCL profile showing the withheld electrode trace, the geometry-only prediction and the CT-corrected prediction](evidence/profile.png)
 
@@ -8,7 +10,7 @@ Can a surface tracker recover a missing section of a traced battery electrode wh
 
 ## What did CT correction add?
 
-We removed 10, 20 or 30 rows from existing traces on two cells. The table counts planned gap points within two radial voxels of a CT-derived reference. A missing prediction counts as a miss.
+The test hides 10, 20 or 30 rows of an existing trace on two cells. The CT images stay available throughout. The table counts planned gap points within two radial voxels of a CT-derived reference. A missing prediction counts as a miss.
 
 | Prediction | UCL cell · 48 gaps | 18650 cell · 24 gaps |
 | --- | ---: | ---: |
